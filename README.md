@@ -15,7 +15,10 @@ UI Library: Reflex
 
 Data Storage: JSON files   
 
-API: http://api.hfs.purdue.edu/menus/v2/locations/<Dining Court>/<MM-DD-YYYY>/   
+API: `https://api.hfs.purdue.edu/menus/v2/locations/<Dining Court>/<MM-DD-YYYY>/`  
+For example, Windsor's menu for November 30, 2026 is at  
+`https://api.hfs.purdue.edu/menus/v2/locations/Windsor/11-30-2026/`.  
+The endpoint returns all meals for that date while the scraper filters for whatever meal you choose.
 ## Build Plan:  
 - Set up the Git Repo and environment
 - Use a program to scrape the Purdue dining hall API

@@ -5,4 +5,47 @@ Created on Sun Nov 29 07:49:43 2026
 
 @author: gustavosanchez
 """
+import sqlite3
+import time
+from datetime import date, timedelta
+from urllib.parse import quote
+import requests
 
+BASE_URL = "https://api.hfs.purdue.edu/menus/v2/locations"
+HALL = input("Dining hall(Earhart/Wiley/Windsor/Ford/Hillenbrand): ")                 
+MEAL_PERIODS = [input("Meal (breakfast, lunch, dinner): ").strip().lower()]  
+DB_PATH = "menus.db"
+
+HEADERS = {
+    "User-Agent": "dining-menu-project",
+    "Accept": "application/json",
+}
+
+def fetch_menu(day, meal): # Returns the parsed JSON or None if the request fails
+    url = f"{BASE_URL}/{quote(HALL, safe='')}/{day:%m-%d-%Y}/"
+    try:
+        response = requests.get(url, headers=HEADERS, timeout=10)
+        response.raise_for_status()
+        return response.json()
+    except (requests.exceptions.RequestException, ValueError) as e:
+        print(f"  Failed for {day} {meal}: {e}")
+        return None
+
+def normalize(text): # Puts the parsed text into the same format of text as the database, while also removing whitespace and newlines
+    return " ".join(text.split()).strip() # Splits the text into seperate words then joins them back with no whitespace or newlines
+
+def parse_menu(data, day, meal): # Turns the parsed JSON into a list of meal entries, each item in the list is a dictionary that stores the parameters of the menu item
+   entries = []
+   for meal_data in data["Meals"]:
+       if meal_data["Name"].casefold() != meal.casefold():
+           continue
+       for station in meal_data["Stations"]:
+           for item in station["Items"]:
+               entries.append({
+                   "hall": HALL,
+                   "date": day.isoformat(),
+                   "meal": meal,
+                   "station": normalize(station["Name"]),
+                   "item": normalize(item["Name"]),
+               })
+   return entries
