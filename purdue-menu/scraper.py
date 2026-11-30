@@ -17,7 +17,7 @@ MEAL_PERIODS = [input("Meal (breakfast, lunch, dinner): ").strip().lower()]
 DB_PATH = "menus.db"
 
 HEADERS = {
-    "User-Agent": "dining-menu-project",
+    "User": "dining-menu-project",
     "Accept": "application/json",
 }
 
@@ -84,3 +84,28 @@ def save_entries(conn, entries): # Saves the entries into the database, ignores 
            (e["hall"], e["date"], e["meal"], e["station"], item_id),
        )
    conn.commit()
+
+def scrape_week(conn): # Repeats the previous functions for the next 6 days
+   today = date.today()
+   for offset in range(7):
+       day = today + timedelta(days=offset)
+       print(f"Scraping {day}...")
+       for meal in MEAL_PERIODS:
+           data = fetch_menu(day, meal)
+           if data is None:
+               continue                         
+           try:
+               entries = parse_menu(data, day, meal)
+           except (KeyError, TypeError) as e:
+               print(f"  Unexpected data format for {day} {meal}: {e}")
+               continue
+           save_entries(conn, entries)
+           print(f"  {meal}: saved {len(entries)} items")
+           time.sleep(1)                        
+
+if __name__ == "__main__":
+   conn = sqlite3.connect(DB_PATH)
+   init_db(conn)
+   scrape_week(conn)
+   conn.close()
+   print("Finished collecting menu items.")
