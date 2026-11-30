@@ -32,4 +32,4 @@ def fetch_menu(day, meal): # Returns the parsed JSON or None if the request fail
         return None
 
 def normalize(text): # Puts the parsed text into the same format of text as the database, while also removing whitespace and newlines
-    return " ".join(text.split()).strip() # Splits the text into seperate words
+    return " ".join(text.split()).strip() # Splits the string into seperate words and then combines them into a string again after removing newlines and whitespace
