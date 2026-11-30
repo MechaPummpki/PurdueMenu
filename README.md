@@ -18,12 +18,13 @@ Data Storage: Database(menus.db)
 API: http://api.hfs.purdue.edu/menus/v2/locations/<Dining Court>/<MM-DD-YYYY>/   
 ## Build Plan:  
 - Set up the Git Repo and environment
+- Select dining hall
+- Select between breakfast, lunch, and dinner
 - Use a program to scrape the Purdue dining hall API
 - Use a JSON parser to convert the data into Python format
 - Save the data into tables
 - Repeat 7 times for the whole week
 - Display the week's menu
-- Select between breakfast, lunch, and dinner
 - Format with a UI library
 ## Eisenhower Matrix:   
 <img width="460" height="347" alt="Screenshot 2026-11-29 at 6 21 45 AM" src="https://github.com/user-attachments/assets/e4cf08f6-79aa-4416-a30c-868ca83511db" />
