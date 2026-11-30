@@ -49,3 +49,38 @@ def parse_menu(data, day, meal): # Turns the parsed JSON into a list of meal ent
                    "item": normalize(item["Name"]),
                })
    return entries
+
+def init_db(conn): # Creates a database with three different tables for the item, its parameters, and if it's a favorite or not
+   conn.executescript("""
+   CREATE TABLE IF NOT EXISTS item (
+       id INTEGER PRIMARY KEY,
+       name TEXT UNIQUE NOT NULL
+   );
+   CREATE TABLE IF NOT EXISTS menu_entry (
+       id INTEGER PRIMARY KEY,
+       hall TEXT NOT NULL,
+       date TEXT NOT NULL,
+       meal TEXT NOT NULL,
+       station TEXT NOT NULL DEFAULT '',
+       item_id INTEGER NOT NULL REFERENCES item(id),
+       UNIQUE (hall, date, meal, station, item_id)
+   );
+   CREATE TABLE IF NOT EXISTS favorite (
+       item_id INTEGER PRIMARY KEY REFERENCES item(id)
+   );
+   """)
+   conn.commit()
+
+
+def save_entries(conn, entries): # Saves the entries into the database, ignores duplicates
+   for e in entries:
+       conn.execute("INSERT OR IGNORE INTO item (name) VALUES (?)", (e["item"],))
+       item_id = conn.execute(
+           "SELECT id FROM item WHERE name = ?", (e["item"],)
+       ).fetchone()[0]
+       conn.execute(
+           """INSERT OR IGNORE INTO menu_entry (hall, date, meal, station, item_id)
+              VALUES (?, ?, ?, ?, ?)""",
+           (e["hall"], e["date"], e["meal"], e["station"], item_id),
+       )
+   conn.commit()
