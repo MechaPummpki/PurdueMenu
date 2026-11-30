@@ -9,11 +9,11 @@ I want to solve the problem I have with the BoilerBites app by making a program 
 ## Tech Stack:  
 Language: Python   
 
-Imports: import json; from urllib.request import Request, urlopen; import requests   
+Imports: import sqlite3; import time; import requests; from urllib.parse import quote; from datetime import date, timedelta
 
 UI Library: Reflex   
 
-Data Storage: JSON files   
+Data Storage: Database(menus.db)   
 
 API: http://api.hfs.purdue.edu/menus/v2/locations/<Dining Court>/<MM-DD-YYYY>/   
 ## Build Plan:  
