@@ -33,3 +33,19 @@ def fetch_menu(day, meal): # Returns the parsed JSON or None if the request fail
 
 def normalize(text): # Puts the parsed text into the same format of text as the database, while also removing whitespace and newlines
     return " ".join(text.split()).strip() # Splits the string into seperate words and then combines them into a string again after removing newlines and whitespace
+
+def parse_menu(data, day, meal): # Turns the parsed JSON into a list of meal entries, each item in the list is a dictionary that stores the parameters of the menu item
+   entries = []
+   for meal_data in data["Meals"]:
+       if meal_data["Name"].casefold() != meal.casefold():
+           continue
+       for station in meal_data["Stations"]:
+           for item in station["Items"]:
+               entries.append({
+                   "hall": HALL,
+                   "date": day.isoformat(),
+                   "meal": meal,
+                   "station": normalize(station["Name"]),
+                   "item": normalize(item["Name"]),
+               })
+   return entries
