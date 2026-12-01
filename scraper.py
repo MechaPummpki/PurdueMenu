@@ -14,7 +14,7 @@ import requests
 
 URL = "https://api.hfs.purdue.edu/menus/v2/locations"
 HALL = input("Dining hall(Earhart/Wiley/Windsor/Ford/Hillenbrand): ")                 
-MEAL_PERIODS = [input("Meal (breakfast, lunch, dinner): ").strip().lower()]  
+MEAL = [input("Meal (breakfast, lunch, dinner): ").strip().lower()]  
 PATH = Path(__file__).resolve().parents[1] / "menus.db" # Database is created in parent directory so other .py files can access it
 
 HEADERS = {
@@ -96,7 +96,7 @@ def scrape_week(conn):
    for offset in range(7):
        day = today + timedelta(days=offset)
        print(f"Scraping {day}...")
-       for meal in MEAL_PERIODS:
+       for meal in MEAL:
            data = fetch_menu(day, meal)
            if data is None:
                continue                         

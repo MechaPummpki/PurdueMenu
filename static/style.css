@@ -1,6 +1,6 @@
 body {
-   background: #a19243;
-   color: #242424;
+   background: #000000;
+   color: #ffffff;
    font-family: system-ui, sans-serif;
    line-height: 1.5;
    margin: 0;
@@ -17,7 +17,8 @@ main {
 .hall,
 .day,
 .meal {
-   background: #fff;
+   background: #e2d776;
+   color: #000000;
    border-radius: 0.5rem;
    margin: 1rem 0;
    padding: 1rem;
@@ -35,4 +36,13 @@ h5 {
 
 ul {
    margin-top: 0;
+}
+
+.favorite-form {
+   display: inline;
+   margin-left: 0.5rem;
+}
+
+.favorite-form button {
+   cursor: pointer;
 }
