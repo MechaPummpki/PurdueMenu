@@ -15,7 +15,7 @@ import requests
 URL = "https://api.hfs.purdue.edu/menus/v2/locations"
 HALL = input("Dining hall(Earhart/Wiley/Windsor/Ford/Hillenbrand): ")                 
 MEAL = [input("Meal (breakfast, lunch, dinner): ").strip().lower()]  
-PATH = Path(__file__).resolve().parents[1] / "menus.db" # Database is created in parent directory so other .py files can access it
+PATH = Path(__file__).resolve().parent / "menus.db" # Store the local database beside this script.
 
 HEADERS = {
     "User": "dining-menu-project",

@@ -9,7 +9,7 @@ site = Flask(
     template_folder=str(DIRECTORY / "template"),
     static_folder=str(DIRECTORY / "static"),
 )
-PATH = DIRECTORY.parent / "menus.db" # Connects it to the database that was created by scraper.py
+PATH = DIRECTORY / "menus.db" # Connects to the local database created by scraper.py.
 
 # Gets the database connection, returns an error message if the database doesn't exist
 def get_db():
