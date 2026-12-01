@@ -26,7 +26,7 @@ API: `https://api.hfs.purdue.edu/menus/v2/locations/<Dining Court>/<MM-DD-YYYY>/
 - Save the data into tables
 - Repeat 7 times for the whole week
 - Display the week's menu
-- Format with a UI library
+- Format with HTML and CSS
 ## Eisenhower Matrix:   
 <img width="460" height="347" alt="Screenshot 2026-11-29 at 6 21 45 AM" src="https://github.com/user-attachments/assets/e4cf08f6-79aa-4416-a30c-868ca83511db" />
 
