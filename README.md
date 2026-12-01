@@ -7,18 +7,16 @@ I want to solve the problem I have with the BoilerBites app by making a program 
 <img width="791" height="325" alt="SystemDiagram" src="https://github.com/user-attachments/assets/2a9573ec-2bef-4f00-a290-705a735d5af9" />
 
 ## Tech Stack:  
-Language: Python   
+Languages: Python/Bash 
 
-Imports: import sqlite3; import time; import requests; from urllib.parse import quote; from datetime import date, timedelta
+Imports: import sqlite3; import time; import requests; from urllib.parse import quote; from datetime import date, timedelta; from flask import Flask, render_template;
 
-UI Library: Reflex   
+UI Library: Bootstrap   
 
 Data Storage: Database(menus.db)   
 
 API: `https://api.hfs.purdue.edu/menus/v2/locations/<Dining Court>/<MM-DD-YYYY>/`  
-For example, Windsor's menu for November 30, 2026 is at  
-`https://api.hfs.purdue.edu/menus/v2/locations/Windsor/11-30-2026/`.  
-The endpoint returns all meals for that date while the scraper filters for whatever meal you choose.
+
 ## Build Plan:  
 - Set up the Git Repo and environment
 - Select dining hall
@@ -37,6 +35,10 @@ The endpoint returns all meals for that date while the scraper filters for whate
 ## Usage
 
 ## Roadmap
+- [ ] Favorite foods/Notify them
+- [ ] Diet/Allergy Tags
+- [ ] Past Menus
+- [ ] Multiple Dining Halls
 
 ##
 Gustavo Sanchez, https://github.com/MechaPummpki
