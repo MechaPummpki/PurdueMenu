@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <title>Purdue Dining Menus</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+   <main>
+       <h1>Purdue Dining Menus</h1>
+       {% if not menu %}
+           <p>No upcoming menu entries were found. Run the scraper to load menus.</p>
+       {% endif %}
+       {% for hall, dates in menu.items() %}
+           <section class="hall">
+               <h2>{{ hall }}</h2>
+               {% for menu_date, meals in dates.items() %}
+                   <section class="day">
+                       <h3>{{ menu_date }}</h3>
+                       {% for meal, stations in meals.items() %}
+                           <section class="meal">
+                               <h4>{{ meal|title }}</h4>
+                               {% for station, items in stations.items() %}
+                                   <h5>{{ station }}</h5>
+                                   <ul>
+                                       {% for item in items %}
+                                           <li>{{ item }}</li>
+                                       {% endfor %}
+                                   </ul>
+                               {% endfor %}
+                           </section>
+                       {% endfor %}
+                   </section>
+               {% endfor %}
+           </section>
+       {% endfor %}
+   </main>
+</body>
+</html>
