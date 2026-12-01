@@ -24,7 +24,17 @@
                                    <h5>{{ station }}</h5>
                                    <ul>
                                        {% for item in items %}
-                                           <li>{{ item }}</li>
+                                           <li>
+                                               {{ item["name"] }}
+                                               <form class="favorite-form"
+                                                     action="{{ url_for('toggle_favorite', item_id=item['id']) }}"
+                                                     method="post">
+                                                   <button type="submit"
+                                                           aria-pressed="{{ 'true' if item['is_favorite'] else 'false' }}">
+                                                       {{ "Unfavorite" if item["is_favorite"] else "Favorite" }}
+                                                   </button>
+                                               </form>
+                                           </li>
                                        {% endfor %}
                                    </ul>
                                {% endfor %}
