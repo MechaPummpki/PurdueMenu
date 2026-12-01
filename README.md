@@ -38,24 +38,25 @@ Requires git and Python 3.9+
 In your Mac/Linux terminal:
 - git clone https://github.com/MechaPummpki
 - cd PurdueMenu
-- python3 venv venv
+- python3 -m venv venv
 - source venv/bin/activate
 - python3 -m pip install -r requirements.txt
      
 In your Windows terminal:
 - git clone https://github.com/MechaPummpki
 - cd PurdueMenu
-- python venv venv
+- python -m venv venv
 - venv\Scripts\activate
 - python -m pip install -r requirements.txt
 
 ## Usage
 Repeat this process in your terminal if you want to see a different menu or meal   
 1. Load the menus:
-- python scraper.py
+- python3 scraper.py
 2. Start the website:
-- python site.py
-3. Open http://localhost:5000 in your browser.
+- python3 site.py
+3. Copy the http://{numbers}:5000 from your terminal into your browser.
+4. Ctrl C to close
 
 ## Roadmap
 - [x] Favorite foods/Notify them
