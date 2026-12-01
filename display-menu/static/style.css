@@ -1,0 +1,38 @@
+body {
+   background: #a19243;
+   color: #242424;
+   font-family: system-ui, sans-serif;
+   line-height: 1.5;
+   margin: 0;
+}
+
+
+main {
+   margin: 0 auto;
+   max-width: 900px;
+   padding: 2rem 1rem;
+}
+
+
+.hall,
+.day,
+.meal {
+   background: #fff;
+   border-radius: 0.5rem;
+   margin: 1rem 0;
+   padding: 1rem;
+}
+
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+   margin: 0.25rem 0 0.75rem;
+}
+
+
+ul {
+   margin-top: 0;
+}
