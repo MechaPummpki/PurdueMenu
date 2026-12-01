@@ -40,14 +40,14 @@ In your Mac/Linux terminal:
 - cd PurdueMenu
 - python3 venv venv
 - source venv/bin/activate
-- pip install -r requirements.txt
+- python3 -m pip install -r requirements.txt
      
 In your Windows terminal:
 - git clone https://github.com/MechaPummpki
 - cd PurdueMenu
-- python3 venv venv
+- python venv venv
 - venv\Scripts\activate
-- pip install -r requirements.txt
+- python -m pip install -r requirements.txt
 
 ## Usage
 Repeat this process in your terminal if you want to see a different menu or meal   
