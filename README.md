@@ -9,7 +9,7 @@ I want to solve the problem I have with the BoilerBites app by making a program 
 ## Tech Stack:  
 Languages: Python/Bash 
 
-Imports: import sqlite3; import time; import requests; from urllib.parse import quote; from datetime import date, timedelta; from flask import Flask, render_template;
+Imports: import sqlite3; import time; import requests; from urllib.parse import quote; from datetime import date, timedelta; from flask import Flask, render_template; from pathlib import Path;
 
 UI Library: Bootstrap   
 
