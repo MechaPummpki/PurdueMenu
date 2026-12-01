@@ -11,7 +11,7 @@ Languages: Python/Bash
 
 Imports: import sqlite3; import time; import requests; from urllib.parse import quote; from datetime import date, timedelta; from flask import Flask, render_template; from pathlib import Path;
 
-UI Library: Bootstrap   
+UI: HTML and style.css
 
 Data Storage: Database(menus.db)   
 
